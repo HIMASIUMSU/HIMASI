@@ -1,0 +1,400 @@
+{
+  "pimpinan": [
+    {
+      "id": 1,
+      "name": "Aidil Daffa",
+      "role": "Ketua Umum",
+      "image": "/images/AIDIL DAFFA.webp",
+      "desc": "Memimpin dan mengarahkan himpunan dalam mewujudkan visi dan misi HIMASI.",
+      "socials": {
+        "instagram": "/",
+        "linkedin": "/"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Fajar Abdi Pratama",
+      "role": "Wakil Ketua Umum",
+      "image": "/images/FAJAR ABDI PRATAMA.webp",
+      "desc": "Mendukung kepemimpinan pelaksanaan program kerja himpunan.",
+      "socials": {
+        "instagram": "/",
+        "linkedin": "/"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Amanda Panggabean",
+      "role": "Sekretaris Umum",
+      "image": "/images/AMANDA PANGGABEAN.webp",
+      "desc": "Mengelola administrasi, dokumentasi, dan kebutuhan kesekretariatan HIMASI.",
+      "socials": {
+        "instagram": "/",
+        "github": "/"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Nadia Puspita",
+      "role": "Bendahara Umum",
+      "image": "/images/NADIA PUSPITA.webp",
+      "desc": "Mengelola keuangan himpunan secara transparan, tertib, dan bertanggung jawab.",
+      "socials": {
+        "instagram": "/",
+        "github": "/"
+      }
+    }
+  ],
+  "divisi": {
+    "Humas": [
+      {
+        "id": 5,
+        "name": "Afif Bajra Hawari Anhar",
+        "role": "Ketua Divisi",
+        "image": "/images/humas/Afif Bajra Hawari Anhar.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 6,
+        "name": "Tazkia Utami",
+        "role": "Sekretaris Divisi",
+        "image": "/images/humas/Tazkia Utami.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 7,
+        "name": "Athfal Adli Pratama",
+        "role": "Anggota",
+        "image": "/images/humas/Athfal Adli Pratama.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 8,
+        "name": "Nailah Hasanah Lubis",
+        "role": "Anggota",
+        "image": "/images/humas/Nailah Hasanah Lubis.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 9,
+        "name": "Yumna Refa Aprilia",
+        "role": "Anggota",
+        "image": "/images/humas/Yumna Refa Aprilia.webp",
+        "socials": {
+          "instagram": "",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 10,
+        "name": "Shufy Wale",
+        "role": "Anggota",
+        "image": "/images/humas/Shufy Wale.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 11,
+        "name": "Zahwa Aulia",
+        "role": "Anggota",
+        "image": "/images/humas/Zahwa Aulia.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 12,
+        "name": "Rizky Aulia Sibarani",
+        "role": "Anggota",
+        "image": "/images/humas/Rizky Aulia Sibarani.webp",
+        "socials": {
+          "github": "/"
+        }
+      },
+      {
+        "id": 13,
+        "name": "Sugiarti",
+        "role": "Anggota",
+        "image": "/images/humas/Sugiarti.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 14,
+        "name": "Firman Bayu Ahmadinejad",
+        "role": "Anggota",
+        "image": "/images/humas/Firman Bayu Ahmadinejad.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      }
+    ],
+    "Ristek": [
+      {
+        "id": 15,
+        "name": "Nazril Fuad",
+        "role": "Ketua Divisi",
+        "image": "/images/ristek/Nazril Fuad.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 16,
+        "name": "Arvi Ardila",
+        "role": "Sekretaris Divisi",
+        "image": "/images/ristek/Arvi Ardila.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 17,
+        "name": "Zaskia Fitridayani Matondang",
+        "role": "Anggota",
+        "image": "/images/ristek/Zaskia Fitridayani Matondang.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 18,
+        "name": "Dimas Kurniawan",
+        "role": "Anggota",
+        "image": "/images/ristek/Dimas Kurniawan.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 19,
+        "name": "Allya Dwiyanti Naes",
+        "role": "Anggota",
+        "image": "/images/ristek/Allya Dwiyanti Naes.webp",
+        "socials": {
+          "instagram": "/"
+        }
+      },
+      {
+        "id": 20,
+        "name": "Muhammad Calvin Pratama",
+        "role": "Anggota",
+        "image": "/images/ristek/Muhammad Calvin Pratama.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 21,
+        "name": "Muhammad Rafli Aziz Silalahi",
+        "role": "Anggota",
+        "image": "/images/ristek/Muhammad Rafli Aziz Silalahi.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      }
+    ],
+    "PSDM": [
+      {
+        "id": 22,
+        "name": "Muhammad Ghazi",
+        "role": "Ketua Divisi",
+        "image": "/images/psdm/Muhammad Ghazi.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/"
+        }
+      },
+      {
+        "id": 23,
+        "name": "Siti Rahmami Anggina Pohan",
+        "role": "Sekretaris Divisi",
+        "image": "/images/psdm/Siti Rahmami Anggina Pohan.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 24,
+        "name": "Ananda Pratama",
+        "role": "Anggota",
+        "image": "/images/psdm/Ananda Pratama.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 25,
+        "name": "Balqis Alhumaira",
+        "role": "Anggota",
+        "image": "/images/psdm/Balqis Alhumaira.webp",
+        "socials": {
+          "instagram": "/"
+        }
+      },
+      {
+        "id": 26,
+        "name": "Jyrah Chelsea",
+        "role": "Anggota",
+        "image": "/images/psdm/Jyrah Chelsea.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 27,
+        "name": "Paujiah Hayana Harahap",
+        "role": "Anggota",
+        "image": "/images/psdm/Paujiah Hayana Harahap.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 28,
+        "name": "Rauf Admaja Nofianto.webp",
+        "role": "Anggota",
+        "image": "/images/psdm/Rauf Admaja Nofianto.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 29,
+        "name": "Sary Nur Nafi'u Salim",
+        "role": "Anggota",
+        "image": "/images/psdm/Sary Nur Nafi'u Salim.webp",
+        "socials": {}
+      },
+      {
+        "id": 30,
+        "name": "Shafa Azzahra",
+        "role": "Anggota",
+        "image": "/images/psdm/Shafa Azzahra.webp",
+        "socials": {}
+      },
+      {
+        "id": 31,
+        "name": "Zeiny Nisrina Br Panjaitan",
+        "role": "Anggota",
+        "image": "/images/psdm/Zeiny Nisrina Br Panjaitan.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      }
+    ],
+    "Medinfo": [
+      {
+        "id": 32,
+        "name": "Nayla Adzra Syafia Lubis",
+        "role": "Ketua Divisi",
+        "image": "/images/Medinfo/Nayla Adzra Syafia Lubis.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 33,
+        "name": "Baiq Reingganis Sutami",
+        "role": "Sekretaris Divisi",
+        "image": "/images/Medinfo/Baiq Reingganis Sutami.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 34,
+        "name": "Gladis Rezicha Ardhani",
+        "role": "Anggota",
+        "image": "/images/Medinfo/Gladis Rezicha Ardhani.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 35,
+        "name": "Muhammad Reza Fahlevi",
+        "role": "Anggota",
+        "image": "/images/Medinfo/Muhammad Reza Fahlevi.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 36,
+        "name": "Nazira Syakila",
+        "role": "Anggota",
+        "image": "/images/Medinfo/Nazira Syakila.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 37,
+        "name": "Tisa Nabila",
+        "role": "Anggota",
+        "image": "/images/Medinfo/Tisa Nabila.webp",
+        "socials": {
+          "instagram": "/",
+          "github": "/"
+        }
+      },
+      {
+        "id": 38,
+        "name": "Vina Adelina",
+        "role": "Anggota",
+        "image": "/images/Medinfo/Vina Adelina.webp",
+        "socials": {
+          "instagram": "/",
+          "linkedin": "/",
+          "github": "/"
+        }
+      }
+    ]
+  }
+}

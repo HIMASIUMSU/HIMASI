@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Pelantikan dan Rapat Kerja HIMASI 2026/2027",
+    "date": "Sabtu, 29 Agustus 2026",
+    "location": "Aula Fakultas Ekonomi dan Bisnis - UMSU",
+    "image": "/images/kegiatan/pelantikan.webp",
+    "tag": "Ceremony",
+    "instagram": "https://www.instagram.com/p/DcxLnK8CR3B/?lqvp=MWk4cXlxNjAzNTcxMw=="
+  },
+  {
+    "id": 2,
+    "title": "P3SDM - Latihan Kepemimpinan Dasar & Upgrading HIMASI",
+    "date": "Sabtu, 19 Agustus 2026 - Minggu, 20 Agustus 2026",
+    "location": "Villa Green Hill - Sibolangit",
+    "image": "/images/kegiatan/kepemimpinan.webp",
+    "tag": "Pelatihan",
+    "instagram": "https://www.instagram.com/p/DQTLsrHCV8v/?igsh=cGg1bmZ6Znh2YWVn"
+  },
+  {
+    "id": 3,
+    "title": "Seminar Learning Map Sistem Informasi & Talkshow Inspiratif Bersama Alumni",
+    "date": "Sabtu, 31 Oktober 2026",
+    "location": "Aula Fakultas Ekonomi dan Bisnis - UMSU",
+    "image": "/images/kegiatan/learningmap.webp",
+    "tag": "Seminar",
+    "instagram": "https://www.instagram.com/p/DfT3hr7iRnx/?knvt=MWR6cmJoMXg1bmowOA=="
+  },
+  {
+    "id": 4,
+    "title": "Company Visit PT. PELABUHAN INDONESIA (PERSERO)",
+    "date": "Senin, 12 Oktober 2026",
+    "location": "PT. PELINDO REGIONAL 1 BELAWAN",
+    "image": "/images/kegiatan/companyvisit.webp",
+    "tag": "Visit",
+    "instagram": "https://www.instagram.com/p/DeirvK5CaxA/?bqrl=NHA1bHYyeXV5bWhu"
+  },
+  {
+    "id": 5,
+    "title": "HIMASI Sport Day: Badminton",
+    "date": "Kamis, 19 November 2026",
+    "location": "GOR Badminton Anugerah",
+    "image": "/images/kegiatan/sport.webp",
+    "tag": "Olahraga",
+    "instagram": "https://www.instagram.com/p/DgBtJVNiV38/?cnvx=OGxlbHdscDRkcG8="
+  }
+]
