@@ -152,7 +152,7 @@ const Hero = () => {
   const ornamentDriftUp = prefersReducedMotion ? 0 : scrollY * -0.07;
 
   return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-28 sm:pb-36 lg:pt-28 lg:pb-40 overflow-hidden bg-background transition-colors duration-300">
+    <section className="hero-photo-section relative min-h-screen flex items-center pt-24 pb-28 sm:pb-36 lg:pt-28 lg:pb-40 overflow-hidden bg-background transition-colors duration-300">
       {/* 1. Background Layer: Dokumentasi HIMASI (/images/bg1.webp) + Parallax */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
@@ -386,7 +386,7 @@ const Hero = () => {
                   className="w-32 xl:w-36 h-auto drop-shadow-xl"
                 />
                 <span className="text-[10px] font-black uppercase tracking-[0.28em] text-foreground/75 dark:text-[#9AE2B5]">
-                  Kabinet 2026 / 2027
+                  Periode 2026 / 2027
                 </span>
               </div>
             </div>

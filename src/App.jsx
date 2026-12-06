@@ -3,6 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ThemeToggle from "./components/ThemeToggle";
 import Footer from "./components/Footer";
+import Preloader from "./components/Preloader";
+import { GlobalTechBackdrop } from "./components/TechDecor";
 
 // Import halaman yang baru dibuat
 import Home from "./pages/Home";
@@ -15,18 +17,22 @@ import Gallery from "./pages/Gallery";
 
 function App() {
   return (
-    <div className="bg-background min-h-screen text-foreground transition-colors duration-300">
+    <div className="himasi-app-shell relative bg-background min-h-screen text-foreground transition-colors duration-300">
+      <Preloader />
+      <GlobalTechBackdrop />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/kegiatan" element={<Kegiatan />} />
-        <Route path="/pengurus" element={<Pengurus />} />
-        <Route path="/news" element={<News />} />
-        <Route path="/news/:id" element={<NewsDetail />} />
-        <Route path="/gallery" element={<Gallery />} />
-      </Routes>
-      <Footer />
+      <div className="relative z-10">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/kegiatan" element={<Kegiatan />} />
+          <Route path="/pengurus" element={<Pengurus />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/news/:id" element={<NewsDetail />} />
+          <Route path="/gallery" element={<Gallery />} />
+        </Routes>
+        <Footer />
+      </div>
       <ThemeToggle />
     </div>
   );

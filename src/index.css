@@ -164,6 +164,9 @@
       -webkit-text-stroke-width: 2px;
     }
   }
+  .moment-infinite-track {
+    animation: infinite-scroll 24s linear infinite;
+  }
   @media (prefers-reduced-motion: reduce) {
     .animate-marquee-left,
     .animate-marquee-right,
@@ -171,9 +174,15 @@
     .animate-spin-slow-reverse,
     .animate-twinkle,
     .animate-float,
-    .animate-pulse-subtle {
+    .animate-pulse-subtle,
+    .moment-infinite-track {
       animation: none !important;
       transform: none !important;
+    }
+    .moment-marquee-container {
+      overflow-x: auto !important;
+      mask-image: none !important;
+      -webkit-mask-image: none !important;
     }
     .animate-marquee-left,
     .animate-marquee-right {
@@ -278,6 +287,60 @@
       "rlig" 1,
       "calt" 1;
   }
+
+  /* Kanvas Global Dark Mode Terpadu: satu kesatuan Navy (#28258E) kontinu tanpa batas antar-section */
+  .dark .himasi-app-shell {
+    background-color: #28258e;
+    background-image: linear-gradient(
+      180deg,
+      #28258e 0%,
+      #23237d 30%,
+      #28258e 62%,
+      #22267a 86%,
+      #28258e 100%
+    );
+  }
+
+  .dark section:not(.hero-photo-section) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Hilangkan gradasi/blur terpotong di tepi section pada Dark Mode agar transisi antar-section 100% menyatu */
+  .dark .pimpinan-seamless-wrapper section > div.inset-x-0.h-16,
+  .dark section:not(.hero-photo-section) > div[class*="blur-"] {
+    opacity: 0 !important;
+  }
+}
+
+@utility moment-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+@utility tech-dot-pattern {
+  background-image: radial-gradient(
+    hsl(var(--primary) / 0.22) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 22px 22px;
+}
+
+@utility moment-year-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px hsl(var(--foreground) / 0.72);
 }
 
 @utility container {
@@ -331,6 +394,16 @@
 @utility meteor {
   @apply absolute bg-linear-to-r from-white via-white to-transparent rounded-full;
   box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
+}
+
+.dark .moment-year-outline {
+  -webkit-text-stroke: 1.5px #9ae2b5;
+}
+
+@media (min-width: 768px) {
+  .moment-year-outline {
+    -webkit-text-stroke-width: 2px;
+  }
 }
 
 #root {

@@ -51,7 +51,7 @@ const Footer = () => {
     .filter((item) => Boolean(item.icon));
 
   return (
-    <footer className="bg-card text-foreground py-12 mt-20 border-t border-border">
+    <footer className="bg-card dark:bg-[#325A89]/40 dark:backdrop-blur-md text-foreground py-12 mt-12 border-t border-border/70 dark:border-[#9AE2B5]/15 transition-colors duration-300">
       <div className="container mx-auto px-6 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
           {/* 1. Branding */}
