@@ -31,7 +31,7 @@ const ThemeToggle = () => {
       className={`
         fixed bottom-5 right-5 z-50 p-3 rounded-full shadow-lg transition-all duration-300
         focus:outline-none hover:scale-110
-        ${isDarkMode ? "bg-slate-800 text-yellow-400" : "bg-white text-slate-900 border border-slate-200"}
+        ${isDarkMode ? "bg-[#325A89] text-[#9AE2B5] border border-[#9AE2B5]/40" : "bg-white text-slate-900 border border-slate-200"}
       `}
       aria-label="Toggle Theme"
     >

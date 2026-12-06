@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-border: hsl(var(--border));
@@ -8,6 +9,10 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
   --color-card: hsl(var(--card));
 
   --animate-float: float 6s ease-in-out infinite;
@@ -69,11 +74,126 @@
       transform: translateX(-100%);
     }
   }
+  @keyframes marquee-left {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes marquee-right {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes spin-slow-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.95;
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.82) rotate(18deg);
+    }
+  }
 }
 
 @layer utilities {
   .animate-infinite-scroll {
     animation: infinite-scroll 24s linear infinite;
+  }
+  .animate-marquee-left {
+    animation: marquee-left 38s linear infinite;
+    will-change: transform;
+  }
+  .animate-marquee-right {
+    animation: marquee-right 44s linear infinite;
+    will-change: transform;
+  }
+  .animate-spin-slow {
+    animation: spin-slow 26s linear infinite;
+  }
+  .animate-spin-slow-reverse {
+    animation: spin-slow-reverse 34s linear infinite;
+  }
+  .animate-twinkle {
+    animation: twinkle 4.2s ease-in-out infinite;
+  }
+  .hero-outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--foreground) / 0.82);
+  }
+  .dark .hero-outline-text {
+    -webkit-text-stroke: 1.5px hsl(var(--primary));
+  }
+  @media (min-width: 768px) {
+    .hero-outline-text {
+      -webkit-text-stroke-width: 2.25px;
+    }
+  }
+  .marquee-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--himasi-stroke) / 0.32);
+  }
+  .dark .marquee-outline {
+    -webkit-text-stroke: 1.5px hsl(var(--himasi-accent) / 0.62);
+  }
+  @media (min-width: 768px) {
+    .marquee-outline {
+      -webkit-text-stroke-width: 2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee-left,
+    .animate-marquee-right,
+    .animate-spin-slow,
+    .animate-spin-slow-reverse,
+    .animate-twinkle,
+    .animate-float,
+    .animate-pulse-subtle {
+      animation: none !important;
+      transform: none !important;
+    }
+    .animate-marquee-left,
+    .animate-marquee-right {
+      width: 100% !important;
+      justify-content: center;
+    }
+    .marquee-group {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-right: 0 !important;
+      flex-shrink: 1 !important;
+    }
+    .marquee-duplicate {
+      display: none !important;
+    }
+    .reveal-section {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
   }
 }
 
@@ -83,6 +203,7 @@
     --background: 210 40% 98%;
     --foreground: 222 47% 11%;
     --thirdary: 213 31% 91%;
+    --muted: 213 31% 91%;
 
     /* Kartu putih bersih */
     --card: 0 0% 100%;
@@ -97,25 +218,51 @@
 
     /* Border halus */
     --border: 214 32% 91%;
+
+    /* Token HIMASI Pimpinan — Light Mode (mempertahankan palet existing) */
+    --himasi-bg: 210 40% 98%;
+    --himasi-surface: 0 0% 100%;
+    --himasi-surface-alt: 213 31% 91%;
+    --himasi-accent: 215 60% 63%;
+    --himasi-accent-strong: 215 60% 52%;
+    --himasi-cta-bg: 215 60% 63%;
+    --himasi-cta-fg: 222 47% 11%;
+    --himasi-ink: 222 47% 11%;
+    --himasi-stroke: 222 47% 11%;
+    --himasi-border: 214 32% 91%;
   }
 
   .dark {
-    /* BACKGROUND: Deep Navy dari warna Almamater */
-    --background: 222 47% 6%;
-    --foreground: 213 31% 91%;
-    --thirdary: 222 47% 11%;
+    /* Palet Global HIMASI Dark Mode: Deep Indigo (#28258E), Steel Blue (#325A89), Mint Green (#9AE2B5) */
+    --background: 242 59% 35%;
+    --foreground: 0 0% 100%;
+    --thirdary: 242 59% 29%;
+    --muted: 212 47% 32%;
 
-    /* CARD: Navy yang sedikit lebih terang agar berdimensi */
-    --card: 222 47% 10%;
+    /* CARD / SURFACE: Steel Blue (#325A89) */
+    --card: 212 47% 37%;
 
-    /* PRIMARY: Teal yang di-boost agar menyala di mode gelap */
-    --primary: 174 84% 50%;
-    --primary-foreground: 222 47% 6%;
+    /* PRIMARY / ACCENT: Mint Green (#9AE2B5) */
+    --primary: 143 55% 75%;
+    --primary-foreground: 242 59% 35%;
 
-    /* SECONDARY: Biru HIMASI yang lebih lembut */
-    --secondary: 215 50% 55%;
+    /* SECONDARY: Steel Blue highlight agar kontras di atas Deep Indigo & kartu Steel Blue */
+    --secondary: 212 47% 54%;
+    --secondary-foreground: 0 0% 100%;
 
-    --border: 222 30% 18%;
+    --border: 212 47% 48%;
+
+    /* Token HIMASI Pimpinan — Dark Mode */
+    --himasi-bg: 242 59% 35%;
+    --himasi-surface: 212 47% 37%;
+    --himasi-surface-alt: 242 59% 35%;
+    --himasi-accent: 143 55% 75%;
+    --himasi-accent-strong: 143 55% 75%;
+    --himasi-cta-bg: 143 55% 75%;
+    --himasi-cta-fg: 242 59% 35%;
+    --himasi-ink: 0 0% 100%;
+    --himasi-stroke: 143 55% 75%;
+    --himasi-border: 212 47% 47%;
   }
   * {
     @apply border-border;
@@ -156,7 +303,7 @@
 
 @utility text-glow {
   @apply relative;
-  text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+  text-shadow: 0 0 14px hsl(var(--primary) / 0.45);
 }
 
 @utility card-hover {
@@ -172,7 +319,7 @@
 
 @utility cosmic-button {
   @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium 
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
+         transition-all duration-300 hover:shadow-[0_0_16px_hsl(var(--primary)/0.45)]
          hover:scale-105 active:scale-95;
 }
 

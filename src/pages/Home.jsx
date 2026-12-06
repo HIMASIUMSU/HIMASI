@@ -5,15 +5,24 @@ import Kegiatan from "../sections/Kegiatan";
 // import Aspirasi from "../sections/Aspirasi";
 import MomentSection from "../sections/MomentSection";
 import WelcomeSection from "../sections/WelcomeSection";
+import ScrollReveal from "../components/ScrollReveal";
 
 const Home = () => {
   return (
     <>
       <Hero />
-      <WelcomeSection />
-      <Pimpinan />
-      <MomentSection />
-      <Kegiatan />
+      <ScrollReveal>
+        <WelcomeSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Pimpinan />
+      </ScrollReveal>
+      <ScrollReveal>
+        <MomentSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Kegiatan />
+      </ScrollReveal>
       {/* <Aspirasi /> */}
     </>
   );

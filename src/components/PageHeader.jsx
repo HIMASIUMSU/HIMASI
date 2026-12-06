@@ -13,15 +13,15 @@ const PageHeader = ({ title, description, bgImage, parentPage = "Home" }) => {
           alt="Header Background"
           className="w-full h-full object-cover transform scale-105 hover:scale-110 transition-transform duration-[20s] ease-linear"
         />
-        <div className="absolute inset-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-[2px] transition-colors duration-300"></div>
+        <div className="absolute inset-0 bg-white/80 dark:bg-[#28258E]/82 backdrop-blur-[2px] transition-colors duration-300"></div>
 
         <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent"></div>
       </div>
       <div className="relative z-10 container mx-auto px-6 text-center flex flex-col items-center justify-center pt-8">
         <div
           className="animate-fade-in opacity-0 fill-mode-forwards inline-flex items-center gap-2 px-4 py-2 rounded-full 
-          bg-slate-100/50 dark:bg-white/10 
-          border border-slate-300 dark:border-white/20 
+          bg-slate-100/50 dark:bg-[#325A89]/65 
+          border border-slate-300 dark:border-[#9AE2B5]/35 
           backdrop-blur-md mb-6 transition-colors duration-300"
         >
           <Link

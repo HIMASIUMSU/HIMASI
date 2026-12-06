@@ -78,7 +78,7 @@ const Kegiatan = () => {
 
             {/* Badge Kategori */}
             <div className="absolute top-6 left-6 md:top-8 md:left-8 z-20">
-              <span className="px-4 py-2 rounded-full bg-[hsl(var(--primary))] text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+              <span className="px-4 py-2 rounded-full bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] text-xs font-bold uppercase tracking-wider shadow-lg">
                 {featuredEvent.tag || "Event Utama"}
               </span>
             </div>
@@ -109,7 +109,7 @@ const Kegiatan = () => {
                 href={featuredEvent.instagram || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white text-black font-bold text-sm hover:bg-[hsl(var(--primary))] hover:text-white transition-colors duration-300 shadow-lg"
+                className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white text-black font-bold text-sm hover:bg-[hsl(var(--primary))] hover:text-[hsl(var(--primary-foreground))] transition-colors duration-300 shadow-lg"
               >
                 Lihat di Instagram
                 <ExternalLink size={16} />
