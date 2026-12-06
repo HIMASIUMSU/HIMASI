@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, ArrowUp, Instagram, MapPin } from "lucide-react";
+import { ArrowUp, Instagram, Linkedin, MapPin, Youtube } from "lucide-react";
+import { getVerifiedSocials } from "../config/socials";
 
 // Icon TikTok Custom (SVG)
 const TikTokIcon = ({ size = 20, className = "" }) => (
@@ -21,6 +22,13 @@ const TikTokIcon = ({ size = 20, className = "" }) => (
   </svg>
 );
 
+const SOCIAL_ICONS = {
+  instagram: Instagram,
+  tiktok: TikTokIcon,
+  linkedin: Linkedin,
+  youtube: Youtube,
+};
+
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -34,19 +42,13 @@ const Footer = () => {
     { name: "Galeri", path: "/gallery" },
   ];
 
-  // DATA: Link Sosial Media
-  const socialLinks = [
-    {
-      icon: Instagram,
-      href: "https://www.instagram.com/himasiumsu/",
-      label: "Instagram",
-    },
-    {
-      icon: TikTokIcon,
-      href: "https://www.tiktok.com/@himasi.umsu",
-      label: "TikTok",
-    },
-  ];
+  // DATA: Link Sosial Media Terpusat
+  const socialLinks = getVerifiedSocials()
+    .map((item) => ({
+      ...item,
+      icon: SOCIAL_ICONS[item.id],
+    }))
+    .filter((item) => Boolean(item.icon));
 
   return (
     <footer className="bg-card text-foreground py-12 mt-20 border-t border-border">
@@ -115,7 +117,7 @@ const Footer = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-primary/10 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm"
+                  className="p-2 rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm"
                   aria-label={social.label}
                 >
                   <social.icon size={20} />
@@ -133,7 +135,7 @@ const Footer = () => {
 
           <button
             onClick={scrollToTop}
-            className="group p-3 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-white transition-all duration-300 shadow-md transform hover:scale-110"
+            className="group p-3 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground transition-all duration-300 shadow-md transform hover:scale-110"
             aria-label="Scroll to top"
           >
             <ArrowUp

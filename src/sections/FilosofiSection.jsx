@@ -49,7 +49,7 @@ const FilosofiSection = () => {
 
             {/* Pill/Badge Slogan Resmi */}
             <div className="absolute bottom-0 translate-y-1/2 px-6 py-2.5 rounded-full bg-[hsl(var(--background))] border border-[hsl(var(--border))] shadow-lg">
-              <span className="text-xs font-bold tracking-widest text-[hsl(var(--secondary))] uppercase">
+              <span className="text-xs font-bold tracking-widest text-[hsl(var(--secondary))] dark:text-[hsl(var(--primary))] uppercase">
                 Est. 2026
               </span>
             </div>
@@ -59,7 +59,7 @@ const FilosofiSection = () => {
           <div className="lg:col-span-7">
             {/* Header Bagian Kanan */}
             <div className="mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[hsl(var(--secondary))]/10 text-[hsl(var(--secondary))] text-[10px] font-bold tracking-[0.2em] uppercase mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[hsl(var(--secondary))]/10 dark:bg-[hsl(var(--primary))]/15 text-[hsl(var(--secondary))] dark:text-[hsl(var(--primary))] text-[10px] font-bold tracking-[0.2em] uppercase mb-4">
                 Bab VII Pasal 14
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-[hsl(var(--foreground))] tracking-tighter mb-4">

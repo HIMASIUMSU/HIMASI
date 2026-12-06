@@ -20,13 +20,13 @@ const Navbar = () => {
   }, []);
 
   const navBackground = isScrolled
-    ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm py-3"
+    ? "bg-white/85 dark:bg-[#28258E]/90 backdrop-blur-md shadow-sm dark:border-b dark:border-[#9AE2B5]/20 py-3"
     : "bg-transparent py-6";
 
   const getTextColor = () => {
     if (isScrolled) return "text-slate-800 dark:text-white";
     if (isHomePage) {
-      return "text-secondary/80";
+      return "text-slate-800 dark:text-white/95";
     } else {
       return "text-white/90";
     }
@@ -111,7 +111,7 @@ const Navbar = () => {
 
       {/* === MOBILE DROPDOWN === */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-border shadow-2xl transition-all duration-500 overflow-hidden ${
+        className={`md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-[#28258E]/96 backdrop-blur-xl border-t border-border dark:border-[#9AE2B5]/25 shadow-2xl transition-all duration-500 overflow-hidden ${
           isMobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
         }`}
       >

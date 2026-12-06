@@ -14,7 +14,7 @@ const NewsDetail = () => {
         </p>
         <Link
           to="/news"
-          className="inline-block px-6 py-3 rounded-full bg-primary text-white font-semibold hover:bg-primary/90 transition"
+          className="inline-block px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition"
         >
           Kembali ke Berita
         </Link>
@@ -34,7 +34,7 @@ const NewsDetail = () => {
       </div>
 
       <div className="overflow-hidden rounded-4xl bg-card border border-border shadow-xl">
-        <div className="relative h-72 md:h-96 bg-slate-100">
+        <div className="relative h-72 md:h-96 bg-slate-100 dark:bg-card">
           <img
             src={article.image}
             alt={article.title}
