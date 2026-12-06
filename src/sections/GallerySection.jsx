@@ -28,6 +28,8 @@ const GallerySection = () => {
                 <img
                   src={`/images/gallery/${fileName}`}
                   alt={`HIMASI Gallery ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className={`w-full ${heightClasses[index % heightClasses.length]} object-cover transition-transform duration-1000 ease-out group-hover:scale-105`}
                 />
 

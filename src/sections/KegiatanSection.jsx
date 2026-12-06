@@ -57,6 +57,8 @@ const KegiatanSection = () => {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0"
                 />
                 {/* Overlay Gradient (Gelap di bawah agar teks putih terbaca) */}

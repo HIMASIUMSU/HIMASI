@@ -11,16 +11,16 @@ const Home = () => {
   return (
     <>
       <Hero />
-      <ScrollReveal>
+      <ScrollReveal className="seamless-section-wrapper">
         <WelcomeSection />
       </ScrollReveal>
-      <ScrollReveal>
+      <ScrollReveal className="pimpinan-seamless-wrapper">
         <Pimpinan />
       </ScrollReveal>
       <ScrollReveal>
         <MomentSection />
       </ScrollReveal>
-      <ScrollReveal>
+      <ScrollReveal className="seamless-section-wrapper">
         <Kegiatan />
       </ScrollReveal>
       {/* <Aspirasi /> */}
