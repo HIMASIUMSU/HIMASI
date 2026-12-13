@@ -303,19 +303,24 @@ const Hero = () => {
             </div>
 
             {/* Editorial Headline Bertingkat */}
-            <h1 className="animate-fade-in-delay-1 opacity-0 fill-mode-forwards text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-black leading-[1.03] tracking-tight text-foreground dark:text-white mb-5">
-              Building Ideas,
+            <h1 className="animate-fade-in-delay-1 opacity-0 fill-mode-forwards text-4xl sm:text-6xl md:text-7xl lg:text-[4.5rem] font-black leading-[1.08] tracking-tight text-foreground dark:text-white mb-5">
+              <span className="block">
+                Tumbuh Bersama
+              </span>
               <span className="block mt-1 sm:mt-2">
-                <span className="italic hero-outline-text">Creating</span>{" "}
+                <span className="italic hero-outline-text">
+                  Berkarya &
+                </span>{" "}
                 <span className="italic text-primary dark:text-[#9AE2B5] text-glow">
-                  Impact.
+                  Berinovasi.
                 </span>
               </span>
             </h1>
 
+
             {/* Nama Organisasi */}
             <p className="animate-fade-in-delay-1 opacity-0 fill-mode-forwards text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-secondary dark:text-[#9AE2B5] mb-4">
-              Himpunan Mahasiswa Sistem Informasi • HIMASI UMSU
+              Kolaborasi Dalam Setiap Inovasi • HIMASI UMSU
             </p>
 
             {/* Deskripsi Singkat */}

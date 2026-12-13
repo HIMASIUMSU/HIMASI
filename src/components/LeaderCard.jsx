@@ -21,15 +21,16 @@ const LeaderCard = ({ data, isMain = false }) => {
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
 
-          {/* Social Media - Minimalist Floating (Hanya warna --primary) */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 p-2 bg-[hsl(var(--card)/0.8)] backdrop-blur-md rounded-2xl opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 shadow-lg">
+          {/* Social Media - Langsung tampil di mobile/touchscreen, hover-reveal di desktop */}
+          <div className="absolute bottom-3.5 sm:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 sm:gap-3 p-1.5 sm:p-2 bg-[hsl(var(--card)/0.92)] dark:bg-[#28258E]/85 backdrop-blur-md border border-[hsl(var(--border)/0.6)] rounded-2xl opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:opacity-100 lg:group-focus-within:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 transition-all duration-500 shadow-lg z-20">
             {/* Link Instagram */}
             {socials.instagram && (
               <a
                 href={socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 text-[hsl(var(--foreground))] hover:text-[#E1306C] transition-colors hover:scale-110"
+                aria-label={`Instagram ${data.name}`}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl p-2.5 text-[hsl(var(--foreground))] hover:text-[#E1306C] active:scale-95 transition-all hover:scale-110"
               >
                 <Instagram size={20} />
               </a>
@@ -41,7 +42,8 @@ const LeaderCard = ({ data, isMain = false }) => {
                 href={socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 text-[hsl(var(--foreground))] hover:text-[#0077b5] transition-colors hover:scale-110"
+                aria-label={`LinkedIn ${data.name}`}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl p-2.5 text-[hsl(var(--foreground))] hover:text-[#0077b5] active:scale-95 transition-all hover:scale-110"
               >
                 <Linkedin size={20} />
               </a>
@@ -53,7 +55,8 @@ const LeaderCard = ({ data, isMain = false }) => {
                 href={socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] transition-colors hover:scale-110"
+                aria-label={`GitHub ${data.name}`}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl p-2.5 text-[hsl(var(--foreground))] hover:text-[hsl(var(--primary))] active:scale-95 transition-all hover:scale-110"
               >
                 <Github size={20} />
               </a>

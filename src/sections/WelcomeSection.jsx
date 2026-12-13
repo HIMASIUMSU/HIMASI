@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Users, // Ikon untuk HUMAS
   Cpu, // Ikon untuk RISTEK
@@ -78,12 +79,12 @@ const WelcomeSection = () => {
         </div>
 
         {/* TOMBOL INFO LEBIH LANJUT */}
-        <a
-          href="/Pengurus"
+        <Link
+          to="/pengurus"
           className="px-8 py-4 rounded-full bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] font-bold text-lg hover:bg-[hsl(var(--secondary))] hover:text-[hsl(var(--secondary-foreground))] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
         >
           Info Lebih Lanjut
-        </a>
+        </Link>
       </div>
     </section>
   );

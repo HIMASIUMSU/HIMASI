@@ -27,6 +27,13 @@ const Preloader = () => {
   useEffect(() => {
     if (!visible) return;
 
+    // Tandai sesi sudah melihat loading screen sejak awal tampil agar refresh/navigasi cepat tidak memunculkannya lagi
+    try {
+      sessionStorage.setItem(SESSION_KEY, "true");
+    } catch {
+      // Abaikan jika storage dibatasi browser
+    }
+
     let cancelled = false;
     const domImages = Array.from(document.images || []).map((img) => img.src);
     const assetUrls = Array.from(

@@ -5,22 +5,14 @@
       "name": "Aidil Daffa",
       "role": "Ketua Umum",
       "image": "/images/AIDIL DAFFA.webp",
-      "desc": "Memimpin dan mengarahkan himpunan dalam mewujudkan visi dan misi HIMASI.",
-      "socials": {
-        "instagram": "/",
-        "linkedin": "/"
-      }
+      "desc": "Memimpin dan mengarahkan himpunan dalam mewujudkan visi dan misi HIMASI."
     },
     {
       "id": 2,
       "name": "Fajar Abdi Pratama",
       "role": "Wakil Ketua Umum",
       "image": "/images/FAJAR ABDI PRATAMA.webp",
-      "desc": "Mendukung kepemimpinan pelaksanaan program kerja himpunan.",
-      "socials": {
-        "instagram": "/",
-        "linkedin": "/"
-      }
+      "desc": "Mendukung kepemimpinan pelaksanaan program kerja himpunan."
     },
     {
       "id": 3,
@@ -29,8 +21,8 @@
       "image": "/images/AMANDA PANGGABEAN.webp",
       "desc": "Mengelola administrasi, dokumentasi, dan kebutuhan kesekretariatan HIMASI.",
       "socials": {
-        "instagram": "/",
-        "github": "/"
+        "instagram": "https://www.instagram.com/amanda.pgbn?avpt=MXZpMjQwNHR4dTM4dg==",
+        "linkedin": "https://www.linkedin.com/in/amanda-panggabean-b50819396?utm_source=share_via&utm_content=profile&utm_medium=member_android"
       }
     },
     {
@@ -40,8 +32,7 @@
       "image": "/images/NADIA PUSPITA.webp",
       "desc": "Mengelola keuangan himpunan secara transparan, tertib, dan bertanggung jawab.",
       "socials": {
-        "instagram": "/",
-        "github": "/"
+        "instagram": "https://www.instagram.com/ndiapsptaa?dmpr=dzg1Y3JyOWFnNW1t&utm_source=qr"
       }
     }
   ],
@@ -53,8 +44,7 @@
         "role": "Ketua Divisi",
         "image": "/images/humas/Afif Bajra Hawari Anhar.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/bxjraaz?cnvx=N3NuN3RpZW5qczNy&utm_source=qr"
         }
       },
       {
@@ -63,9 +53,9 @@
         "role": "Sekretaris Divisi",
         "image": "/images/humas/Tazkia Utami.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/tzkiaan?hvrq=OTZ1emc3aDFzcnoy",
+          "linkedin": "https://www.linkedin.com/in/tazkiautami6",
+          "github": "https://github.com/tazkiautami6-hub"
         }
       },
       {
@@ -74,8 +64,7 @@
         "role": "Anggota",
         "image": "/images/humas/Athfal Adli Pratama.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/apal_adli?dmpr=dGRxcTFmeXZ4eDNk"
         }
       },
       {
@@ -84,8 +73,9 @@
         "role": "Anggota",
         "image": "/images/humas/Nailah Hasanah Lubis.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/nailahsnhlbs?fqnt=MWk2d2ZleXcwdjFqOQ==",
+          "linkedin": "https://www.linkedin.com/in/nailah-hasanah-a806383aa?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+          "github": "https://github.com/nailahhsnh"
         }
       },
       {
@@ -94,9 +84,7 @@
         "role": "Anggota",
         "image": "/images/humas/Yumna Refa Aprilia.webp",
         "socials": {
-          "instagram": "",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/rvayyynr_/"
         }
       },
       {
@@ -105,8 +93,7 @@
         "role": "Anggota",
         "image": "/images/humas/Shufy Wale.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/w.shufy?avpt=bHZuOHdiN2lueWI2"
         }
       },
       {
@@ -115,18 +102,14 @@
         "role": "Anggota",
         "image": "/images/humas/Zahwa Aulia.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/_heyyzaaaa?avpt=MWV0dG01azBtOWdkNw=="
         }
       },
       {
         "id": 12,
         "name": "Rizky Aulia Sibarani",
         "role": "Anggota",
-        "image": "/images/humas/Rizky Aulia Sibarani.webp",
-        "socials": {
-          "github": "/"
-        }
+        "image": "/images/humas/Rizky Aulia Sibarani.webp"
       },
       {
         "id": 13,
@@ -134,8 +117,8 @@
         "role": "Anggota",
         "image": "/images/humas/Sugiarti.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/egiksgiarti_?dmpr=MXNkMnRjN3YweDE2NQ%3D%3D&utm_source=qr",
+          "github": "https://github.com/sugiarti190505"
         }
       },
       {
@@ -144,8 +127,7 @@
         "role": "Anggota",
         "image": "/images/humas/Firman Bayu Ahmadinejad.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/frmnhst?jplx=Njk5ZWpuNDhpZWM3"
         }
       }
     ],
@@ -156,20 +138,15 @@
         "role": "Ketua Divisi",
         "image": "/images/ristek/Nazril Fuad.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/nazrillfuad?utm_source=qr&evlk=ZWJtNGZ0bXduZ2dj",
+          "github": "https://github.com/nzrlfuad-lgtm"
         }
       },
       {
         "id": 16,
         "name": "Arvi Ardila",
         "role": "Sekretaris Divisi",
-        "image": "/images/ristek/Arvi Ardila.webp",
-        "socials": {
-          "instagram": "/",
-          "github": "/"
-        }
+        "image": "/images/ristek/Arvi Ardila.webp"
       },
       {
         "id": 17,
@@ -177,9 +154,9 @@
         "role": "Anggota",
         "image": "/images/ristek/Zaskia Fitridayani Matondang.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/zaskiea_?dmpr=ejB1bTc5ajVxdWw5",
+          "linkedin": "https://www.linkedin.com/in/zaskiafitridayani",
+          "github": "https://github.com/zaskiea"
         }
       },
       {
@@ -188,8 +165,7 @@
         "role": "Anggota",
         "image": "/images/ristek/Dimas Kurniawan.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/masszz___?evlk=NHA5bDhmcGZuczJs&utm_source=qr"
         }
       },
       {
@@ -198,7 +174,8 @@
         "role": "Anggota",
         "image": "/images/ristek/Allya Dwiyanti Naes.webp",
         "socials": {
-          "instagram": "/"
+          "instagram": "https://www.instagram.com/allyanaes_?avpt=MTFieWJqdzNyOGo4dQ%3D%3D&utm_source=qr",
+          "github": "https://github.com/allyanaes25-stack"
         }
       },
       {
@@ -207,9 +184,7 @@
         "role": "Anggota",
         "image": "/images/ristek/Muhammad Calvin Pratama.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/calvinp869?cnvx=MTh1cHZiNjN1Z2xpMw%3D%3D&utm_source=qr"
         }
       },
       {
@@ -218,9 +193,7 @@
         "role": "Anggota",
         "image": "/images/ristek/Muhammad Rafli Aziz Silalahi.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/rfliazizz?bqrl=MWJjemZ5a3Y0ZnNuYg=="
         }
       }
     ],
@@ -231,8 +204,7 @@
         "role": "Ketua Divisi",
         "image": "/images/psdm/Muhammad Ghazi.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/"
+          "instagram": "https://www.instagram.com/gh.ziii?lqvp=aTd0ZnNpemRwcHo%3D&utm_source=qr"
         }
       },
       {
@@ -241,9 +213,7 @@
         "role": "Sekretaris Divisi",
         "image": "/images/psdm/Siti Rahmami Anggina Pohan.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/anggina.pohan"
         }
       },
       {
@@ -252,9 +222,8 @@
         "role": "Anggota",
         "image": "/images/psdm/Ananda Pratama.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/nndaaaaprtma?knvt=Z2w1c25mejV2cW5r",
+          "github": "https://github.com/nazzel32"
         }
       },
       {
@@ -263,7 +232,9 @@
         "role": "Anggota",
         "image": "/images/psdm/Balqis Alhumaira.webp",
         "socials": {
-          "instagram": "/"
+          "instagram": "https://www.instagram.com/blqishmr?lqvp=MTZncmJibDE0d2tuMw==",
+          "linkedin": "http://linkedin.com/in/balqis-alhumaira-b6135b429",
+          "github": "https://github.com/balqis-star"
         }
       },
       {
@@ -272,8 +243,7 @@
         "role": "Anggota",
         "image": "/images/psdm/Jyrah Chelsea.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/jyrah_chelsea?bqrl=MThlbnVqaGJxYjdrcg=="
         }
       },
       {
@@ -282,8 +252,9 @@
         "role": "Anggota",
         "image": "/images/psdm/Paujiah Hayana Harahap.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/paujiahayana_?dmpr=eWlkaGlncXdiMHcx&utm_source=qr",
+          "linkedin": "https://github.com/hayanaharahap067-bot",
+          "github": "https://www.linkedin.com/in/paujia-hayana-b88689433?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
         }
       },
       {
@@ -292,8 +263,7 @@
         "role": "Anggota",
         "image": "/images/psdm/Rauf Admaja Nofianto.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/raufadmaja11?hvrq=NzdkeGQ0NDZxamVu&utm_source=qr"
         }
       },
       {
@@ -301,14 +271,19 @@
         "name": "Sary Nur Nafi'u Salim",
         "role": "Anggota",
         "image": "/images/psdm/Sary Nur Nafi'u Salim.webp",
-        "socials": {}
+        "socials": {
+          "instagram": "https://www.instagram.com/sarnns__?cnvx=MWNqem1ocXdzaXhoOA==",
+          "github": "https://github.com/sarynurnafiusalim"
+        }
       },
       {
         "id": 30,
         "name": "Shafa Azzahra",
         "role": "Anggota",
         "image": "/images/psdm/Shafa Azzahra.webp",
-        "socials": {}
+        "socials": {
+          "instagram": "https://www.instagram.com/shfa_zhra15?fqnt=cjNkaTkwc2I5cGJ4"
+        }
       },
       {
         "id": 31,
@@ -316,8 +291,8 @@
         "role": "Anggota",
         "image": "/images/psdm/Zeiny Nisrina Br Panjaitan.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/zeinynisrina_?gwpx=MXQ2Z2ticTM1MGN3Mg%3D%3D&utm_source=qr",
+          "linkedin": "https://www.linkedin.com/in/zeiny-nisrina-panjaitan-718691433?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
         }
       }
     ],
@@ -326,12 +301,7 @@
         "id": 32,
         "name": "Nayla Adzra Syafia Lubis",
         "role": "Ketua Divisi",
-        "image": "/images/Medinfo/Nayla Adzra Syafia Lubis.webp",
-        "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
-        }
+        "image": "/images/Medinfo/Nayla Adzra Syafia Lubis.webp"
       },
       {
         "id": 33,
@@ -339,9 +309,9 @@
         "role": "Sekretaris Divisi",
         "image": "/images/Medinfo/Baiq Reingganis Sutami.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/bqreingganiss",
+          "linkedin": "https://www.linkedin.com/in/baiq-reingganis-sutami-5b91353b4?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+          "github": "https://github.com/baiqreingganissutami12-ai"
         }
       },
       {
@@ -350,8 +320,7 @@
         "role": "Anggota",
         "image": "/images/Medinfo/Gladis Rezicha Ardhani.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/gladsrz_?avpt=anpkbTM5aXpyNTZ3"
         }
       },
       {
@@ -360,19 +329,14 @@
         "role": "Anggota",
         "image": "/images/Medinfo/Muhammad Reza Fahlevi.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/_rrezafhleviii"
         }
       },
       {
         "id": 36,
         "name": "Nazira Syakila",
         "role": "Anggota",
-        "image": "/images/Medinfo/Nazira Syakila.webp",
-        "socials": {
-          "instagram": "/",
-          "github": "/"
-        }
+        "image": "/images/Medinfo/Nazira Syakila.webp"
       },
       {
         "id": 37,
@@ -380,8 +344,7 @@
         "role": "Anggota",
         "image": "/images/Medinfo/Tisa Nabila.webp",
         "socials": {
-          "instagram": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/tii_s44/"
         }
       },
       {
@@ -390,9 +353,7 @@
         "role": "Anggota",
         "image": "/images/Medinfo/Vina Adelina.webp",
         "socials": {
-          "instagram": "/",
-          "linkedin": "/",
-          "github": "/"
+          "instagram": "https://www.instagram.com/vinaadelina.18?bqrl=MWtzZjQ3NmZhcW01cQ=="
         }
       }
     ]
