@@ -28,7 +28,7 @@ const Navbar = () => {
     if (isHomePage) {
       return "text-slate-800 dark:text-white/95";
     } else {
-      return "text-white/90";
+      return "text-slate-800 dark:text-white/95";
     }
   };
 

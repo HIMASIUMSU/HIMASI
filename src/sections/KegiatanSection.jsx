@@ -71,23 +71,24 @@ const KegiatanSection = () => {
                   {item.tag}
                 </span>
 
-                {/* Tombol IG Kecil di bawah Tag */}
+                {/* Tombol IG Kecil di bawah Tag: tampil langsung di mobile/touchscreen, hover-reveal di desktop */}
                 {item.instagram && (
                   <a
                     href={item.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-fit flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/40 hover:bg-[#E1306C] backdrop-blur-md border border-white/10 text-white/90 hover:text-white transition-all duration-300 text-[9px] font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0"
+                    aria-label={`Lihat ${item.title} di Instagram`}
+                    className="w-fit min-h-[38px] lg:min-h-0 flex items-center gap-1.5 px-3.5 py-2 lg:px-3 lg:py-1.5 rounded-lg bg-black/55 lg:bg-black/40 hover:bg-[#E1306C] active:scale-95 backdrop-blur-md border border-white/20 lg:border-white/10 text-white/95 lg:text-white/90 hover:text-white transition-all duration-300 text-[10px] lg:text-[9px] font-bold uppercase tracking-wider opacity-100 translate-x-0 lg:opacity-0 lg:-translate-x-4 lg:group-hover:opacity-100 lg:group-hover:translate-x-0 lg:group-focus-within:opacity-100 lg:group-focus-within:translate-x-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-x-0"
                   >
-                    <Instagram size={12} /> Postingan IG
+                    <Instagram size={13} className="lg:w-3 lg:h-3" /> Postingan IG
                   </a>
                 )}
               </div>
 
               {/* 3. KONTEN INFO (Di Bawah) */}
-              <div className="absolute bottom-0 left-0 w-full p-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+              <div className="absolute bottom-0 left-0 w-full p-6 sm:p-8 z-20 transform translate-y-0 lg:translate-y-4 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0 transition-transform duration-500">
                 {/* Garis Dekorasi Animasi */}
-                <div className="w-12 h-1 bg-[hsl(var(--primary))] rounded-full mb-4 group-hover:w-full transition-all duration-700"></div>
+                <div className="w-full lg:w-12 h-1 bg-[hsl(var(--primary))] rounded-full mb-4 lg:group-hover:w-full transition-all duration-700"></div>
 
                 {/* Judul Kegiatan */}
                 <h3 className="text-2xl font-bold text-white mb-2 leading-tight tracking-tight drop-shadow-md">
@@ -103,16 +104,16 @@ const KegiatanSection = () => {
                   {item.date}
                 </div>
 
-                {/* Info Lokasi & Tombol Panah (Muncul saat hover - Slide Up Effect) */}
-                <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
+                {/* Info Lokasi & Tombol Panah (Langsung terlihat di mobile, slide-up hover di desktop) */}
+                <div className="grid grid-rows-[1fr] lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] lg:group-focus-within:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
                   <div className="overflow-hidden">
-                    <div className="pt-4 border-t border-white/20 flex justify-between items-center">
+                    <div className="pt-4 border-t border-white/20 flex justify-between items-center gap-3">
                       <div className="flex items-center gap-2 text-white/90 text-sm font-medium">
                         <MapPin
                           size={16}
-                          className="text-[hsl(var(--secondary))]"
+                          className="text-[hsl(var(--secondary))] shrink-0"
                         />
-                        {item.location}
+                        <span>{item.location}</span>
                       </div>
 
                       {/* Tombol Panah Utama (Juga Mengarah ke IG) */}
@@ -121,7 +122,8 @@ const KegiatanSection = () => {
                           href={item.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-[hsl(var(--primary))] hover:scale-110 hover:rotate-12 transition-all shadow-lg"
+                          aria-label={`Buka postingan Instagram ${item.title}`}
+                          className="w-10 h-10 lg:w-9 lg:h-9 shrink-0 rounded-full bg-white/15 lg:bg-white/10 backdrop-blur flex items-center justify-center text-white hover:bg-[hsl(var(--primary))] hover:text-[hsl(var(--primary-foreground))] hover:scale-110 hover:rotate-12 active:scale-95 transition-all shadow-lg"
                         >
                           <ArrowUpRight size={18} strokeWidth={2.5} />
                         </a>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, CalendarDays, ExternalLink } from "lucide-react";
 
 // Import data JSON
@@ -48,8 +49,8 @@ const Kegiatan = () => {
           </div>
 
           {/* Tombol Lihat Semua (Opsional) */}
-          <a
-            href="/kegiatan"
+          <Link
+            to="/kegiatan"
             className="inline-flex items-center gap-2 text-sm font-bold text-[hsl(var(--foreground))]/60 hover:text-[hsl(var(--primary))] transition-colors group"
           >
             Lihat Semua Kegiatan
@@ -57,7 +58,7 @@ const Kegiatan = () => {
               size={16}
               className="group-hover:translate-x-1 transition-transform"
             />
-          </a>
+          </Link>
         </div>
 
         {/* --- GRID UTAMA (BENTO STYLE) --- */}

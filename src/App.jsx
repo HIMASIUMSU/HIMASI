@@ -1,5 +1,6 @@
 // src/App.jsx
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ThemeToggle from "./components/ThemeToggle";
 import Footer from "./components/Footer";
@@ -16,6 +17,12 @@ import NewsDetail from "./pages/NewsDetail";
 import Gallery from "./pages/Gallery";
 
 function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className="himasi-app-shell relative bg-background min-h-screen text-foreground transition-colors duration-300">
       <Preloader />
