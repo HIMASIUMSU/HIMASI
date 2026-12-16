@@ -15,6 +15,7 @@ import Pengurus from "./pages/Pengurus";
 import News from "./pages/News";
 import NewsDetail from "./pages/NewsDetail";
 import Gallery from "./pages/Gallery";
+import Timeline from "./pages/Timeline";
 
 function App() {
   const { pathname } = useLocation();
@@ -37,6 +38,7 @@ function App() {
           <Route path="/news" element={<News />} />
           <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/timeline" element={<Timeline />} />
         </Routes>
         <Footer />
       </div>

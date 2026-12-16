@@ -4,6 +4,16 @@ import { Menu, X, Sparkles } from "lucide-react";
 
 const logoImg = "/Logo.png";
 
+const NAV_ITEMS = [
+  { name: "Home", path: "/" },
+  { name: "Tentang Kami", path: "/about" },
+  { name: "Kegiatan", path: "/kegiatan" },
+  { name: "Timeline", path: "/timeline" },
+  { name: "Pengurus", path: "/pengurus" },
+  { name: "Berita", path: "/news" },
+  { name: "Gallery", path: "/gallery" },
+];
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -38,9 +48,13 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBackground}`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
+      <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center gap-4">
         {/* === LOGO SECTION === */}
-        <NavLink to="/" className="flex items-center gap-3 group">
+        <NavLink
+          to="/"
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="flex items-center gap-3 group shrink-0"
+        >
           <div className="relative w-10 h-10 flex items-center justify-center">
             {logoImg ? (
               <img
@@ -68,22 +82,15 @@ const Navbar = () => {
         </NavLink>
 
         {/* === DESKTOP MENU === */}
-        <div className="hidden md:flex items-center gap-8">
-          {[
-            { name: "Home", path: "/" },
-            { name: "Tentang Kami", path: "/about" },
-            { name: "Kegiatan", path: "/kegiatan" },
-            { name: "Pengurus", path: "/pengurus" },
-            { name: "Berita", path: "/news" },
-            { name: "Gallery", path: "/gallery" },
-          ].map((item) => (
+        <div className="hidden lg:flex items-center lg:gap-5 xl:gap-7">
+          {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.name}
               to={item.path}
               // End digunakan agar rute Home tidak selalu aktif
               end={item.path === "/"}
               className={({ isActive }) => `
-                font-bold text-sm uppercase tracking-widest transition-colors duration-300 relative group
+                font-bold text-xs xl:text-sm uppercase tracking-[0.12em] xl:tracking-widest whitespace-nowrap shrink-0 transition-colors duration-300 relative group
                 ${isActive ? "text-primary" : textColorClass} hover:text-primary
               `}
             >
@@ -102,8 +109,11 @@ const Navbar = () => {
 
         {/* === MOBILE MENU TOGGLE === */}
         <button
+          type="button"
+          aria-label={isMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className={`md:hidden p-2 transition-colors ${textColorClass}`}
+          className={`lg:hidden p-2 transition-colors cursor-pointer ${textColorClass}`}
         >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -111,19 +121,14 @@ const Navbar = () => {
 
       {/* === MOBILE DROPDOWN === */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-[#28258E]/96 backdrop-blur-xl border-t border-border dark:border-[#9AE2B5]/25 shadow-2xl transition-all duration-500 overflow-hidden ${
-          isMobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+        className={`lg:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-[#28258E]/96 backdrop-blur-xl border-t border-border dark:border-[#9AE2B5]/25 shadow-2xl transition-all duration-500 overflow-hidden ${
+          isMobileMenuOpen
+            ? "max-h-[calc(100vh-4.5rem)] opacity-100 overflow-y-auto"
+            : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
         <div className="flex flex-col p-6 space-y-4 text-left">
-          {[
-            { name: "Home", path: "/" },
-            { name: "Tentang Kami", path: "/about" },
-            { name: "Kegiatan", path: "/kegiatan" },
-            { name: "Pengurus", path: "/pengurus" },
-            { name: "Berita", path: "/news" },
-            { name: "Gallery", path: "/gallery" },
-          ].map((item) => (
+          {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.name}
               to={item.path}
