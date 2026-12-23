@@ -7,7 +7,7 @@ const Timeline = () => {
     <>
       <PageHeader
         title="Program Work Timeline"
-        description="Explore the journey of every division throughout the HIMASI 2026/2027 organizational period."
+        description="Telusuri perjalanan setiap divisi dalam kepengurusan HIMASI periode 2026/2027."
         bgImage="/images/bg.webp"
         parentPage="Home"
       />
