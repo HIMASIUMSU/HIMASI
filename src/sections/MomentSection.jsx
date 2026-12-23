@@ -136,8 +136,9 @@ const MomentSection = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
 
+  const trackWrapperRef = useRef(null);
+  const dragOffsetRef = useRef(0);
   const dragRef = useRef({
     active: false,
     startX: 0,
@@ -204,7 +205,11 @@ const MomentSection = () => {
 
     if (state.lockedAxis === "x") {
       const clamped = Math.max(-240, Math.min(240, dx));
-      setDragOffset(clamped);
+      dragOffsetRef.current = clamped;
+      if (trackWrapperRef.current) {
+        trackWrapperRef.current.style.transition = "none";
+        trackWrapperRef.current.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      }
     }
   };
 
@@ -220,8 +225,14 @@ const MomentSection = () => {
 
     state.active = false;
     state.lockedAxis = null;
+    dragOffsetRef.current = 0;
     setIsDragging(false);
-    setDragOffset(0);
+
+    if (trackWrapperRef.current) {
+      trackWrapperRef.current.style.transition =
+        "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)";
+      trackWrapperRef.current.style.transform = "translate3d(0px, 0, 0)";
+    }
 
     // Reset `moved` setelah click event selesai agar drag tidak membuka lightbox
     window.setTimeout(() => {
@@ -246,13 +257,12 @@ const MomentSection = () => {
         type="button"
         onClick={() => handleCardClick(itemCfg.index)}
         aria-label={`Buka foto ${item.title}`}
-        className={`group relative overflow-hidden rounded-2xl md:rounded-[1.75rem] bg-card dark:bg-[#325A89]/45 border border-border dark:border-[#9AE2B5]/30 shadow-lg hover:shadow-[0_20px_45px_-12px_hsl(var(--primary)/0.38)] dark:hover:shadow-[0_20px_45px_-12px_rgba(154,226,181,0.32)] hover:border-primary/70 dark:hover:border-[#9AE2B5] transition-all duration-500 hover:z-40 hover:-translate-y-2.5 hover:scale-[1.02] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0 ${itemCfg.sizeClass}`}
+        className={`group relative overflow-hidden rounded-2xl md:rounded-[1.75rem] bg-card dark:bg-[#325A89]/45 border border-border dark:border-[#9AE2B5]/30 shadow-lg hover:shadow-[0_20px_45px_-12px_hsl(var(--primary)/0.38)] dark:hover:shadow-[0_20px_45px_-12px_rgba(154,226,181,0.32)] hover:border-primary/70 dark:hover:border-[#9AE2B5] transition-[transform,box-shadow,border-color] duration-500 hover:z-40 hover:-translate-y-2.5 hover:scale-[1.02] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0 ${itemCfg.sizeClass}`}
       >
         <img
           src={item.src}
           alt={item.title}
           draggable={false}
-          loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 select-none pointer-events-none"
         />
@@ -264,12 +274,12 @@ const MomentSection = () => {
         />
 
         {/* Tag kode frame minimalis */}
-        <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold tracking-widest text-white/90">
+        <div className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 border border-white/15 text-[10px] font-mono font-bold tracking-widest text-white/90">
           <span className="w-1.5 h-1.5 rounded-full bg-[#9AE2B5]" />
           <span>{item.code}</span>
         </div>
 
-        <div className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-10 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+        <div className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-10 w-8 h-8 rounded-full bg-black/60 border border-white/20 text-white flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
           <Maximize2 size={14} />
         </div>
 
@@ -409,9 +419,9 @@ const MomentSection = () => {
         }`}
       >
         <div
+          ref={trackWrapperRef}
           className="flex w-max items-center will-change-transform"
           style={{
-            transform: `translate3d(${dragOffset}px, 0, 0)`,
             transition: isDragging
               ? "none"
               : "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)",

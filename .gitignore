@@ -25,3 +25,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Original non-webp gallery source images moved outside public/
+_originals-gallery/

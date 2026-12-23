@@ -109,7 +109,12 @@
         "id": 12,
         "name": "Rizky Aulia Sibarani",
         "role": "Anggota",
-        "image": "/images/humas/Rizky Aulia Sibarani.webp"
+        "image": "/images/humas/Rizky Aulia Sibarani.webp",
+        "socials": {
+          "instagram": "https://www.instagram.com/ikyyasbr__?avpt=eXN5Mml1a2gzZXRm&utm_source=qr",
+          "linkedin": "https://www.linkedin.com/in/rizky-sibarani-082301456/",
+          "github": "https://github.com/rizkysibarani001-ctrl"
+        }
       },
       {
         "id": 13,
@@ -294,17 +299,23 @@
           "instagram": "https://www.instagram.com/zeinynisrina_?gwpx=MXQ2Z2ticTM1MGN3Mg%3D%3D&utm_source=qr",
           "linkedin": "https://www.linkedin.com/in/zeiny-nisrina-panjaitan-718691433?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
         }
+      },
+      {
+        "id": 32,
+        "name": "Nur Palestina",
+        "role": "Anggota",
+        "image": "/images/psdm/Nur Palestina.webp"
       }
     ],
     "Medinfo": [
       {
-        "id": 32,
+        "id": 33,
         "name": "Nayla Adzra Syafia Lubis",
         "role": "Ketua Divisi",
         "image": "/images/Medinfo/Nayla Adzra Syafia Lubis.webp"
       },
       {
-        "id": 33,
+        "id": 34,
         "name": "Baiq Reingganis Sutami",
         "role": "Sekretaris Divisi",
         "image": "/images/Medinfo/Baiq Reingganis Sutami.webp",
@@ -315,7 +326,7 @@
         }
       },
       {
-        "id": 34,
+        "id": 35,
         "name": "Gladis Rezicha Ardhani",
         "role": "Anggota",
         "image": "/images/Medinfo/Gladis Rezicha Ardhani.webp",
@@ -324,7 +335,7 @@
         }
       },
       {
-        "id": 35,
+        "id": 36,
         "name": "Muhammad Reza Fahlevi",
         "role": "Anggota",
         "image": "/images/Medinfo/Muhammad Reza Fahlevi.webp",
@@ -333,13 +344,13 @@
         }
       },
       {
-        "id": 36,
+        "id": 37,
         "name": "Nazira Syakila",
         "role": "Anggota",
         "image": "/images/Medinfo/Nazira Syakila.webp"
       },
       {
-        "id": 37,
+        "id": 38,
         "name": "Tisa Nabila",
         "role": "Anggota",
         "image": "/images/Medinfo/Tisa Nabila.webp",
@@ -348,7 +359,7 @@
         }
       },
       {
-        "id": 38,
+        "id": 39,
         "name": "Vina Adelina",
         "role": "Anggota",
         "image": "/images/Medinfo/Vina Adelina.webp",

@@ -37,6 +37,7 @@ const Footer = () => {
     { name: "Home", path: "/" },
     { name: "Tentang Kami", path: "/about" },
     { name: "Kegiatan", path: "/kegiatan" },
+    { name: "Timeline", path: "/timeline" },
     { name: "Pengurus", path: "/pengurus" },
     { name: "Berita", path: "/news" },
     { name: "Galeri", path: "/gallery" },

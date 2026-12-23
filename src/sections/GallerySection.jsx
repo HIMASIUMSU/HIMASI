@@ -2,7 +2,7 @@ import React from "react";
 
 const GallerySection = () => {
   // Data foto dengan perbandingan tinggi yang variatif (Pinterest Style)
-  const images = Array.from({ length: 29 }, (_, index) => `${index + 1}.webp`);
+  const images = Array.from({ length: 40 }, (_, index) => `${index + 1}.webp`);
 
   return (
     <section className="py-24 bg-[hsl(var(--background))]">
