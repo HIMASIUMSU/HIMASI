@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -16,7 +17,6 @@ import {
   X,
 } from "lucide-react";
 import timelineData from "../data/timeline.json";
-import ScrollReveal from "../components/ScrollReveal";
 import { CircuitCornerSVG } from "../components/TechDecor";
 
 const STATUS_OPTIONS = [
@@ -75,14 +75,20 @@ const TimelineSection = () => {
 
   const { divisions = [], periods = [], programs = [] } = timelineData || {};
 
-  // Tutup modal detail dengan tombol Escape
+  // Tutup modal detail dengan tombol Escape dan kunci scroll body hanya saat modal terbuka
   useEffect(() => {
     if (!selectedProgram) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setSelectedProgram(null);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [selectedProgram]);
 
   // Program terfilter berdasarkan divisi aktif (untuk statistik otomatis & hitungan tab)
@@ -171,6 +177,129 @@ const TimelineSection = () => {
     })),
   ];
 
+  const detailModal =
+    selectedProgram && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="timeline-detail-title"
+            onClick={() => setSelectedProgram(null)}
+            className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-card dark:bg-[#28258E] border border-border dark:border-[#9AE2B5]/40 shadow-2xl p-6 sm:p-8 text-left"
+            >
+              {/* Header Modal */}
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                      DIVISION_COLORS[selectedProgram.division] ||
+                      DIVISION_COLORS.PSDM
+                    }`}
+                  >
+                    <Building2 size={13} />
+                    Divisi {selectedProgram.division}
+                  </span>
+
+                  {(() => {
+                    const cfg =
+                      STATUS_CONFIG[selectedProgram.status] ||
+                      STATUS_CONFIG["Not Started"];
+                    const Icon = cfg.icon;
+                    return (
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${cfg.badgeClass}`}
+                      >
+                        <Icon size={13} />
+                        {cfg.label}
+                      </span>
+                    );
+                  })()}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProgram(null)}
+                  aria-label="Tutup detail program kerja"
+                  className="min-w-[44px] min-h-[44px] rounded-full border border-border dark:border-[#9AE2B5]/35 flex items-center justify-center text-foreground dark:text-white hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer shrink-0 touch-manipulation"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <h3
+                id="timeline-detail-title"
+                className="text-2xl sm:text-3xl font-black text-foreground dark:text-white leading-tight mb-4"
+              >
+                {selectedProgram.title}
+              </h3>
+
+              <p className="text-sm sm:text-base text-foreground/80 dark:text-white/85 leading-relaxed mb-6">
+                {selectedProgram.fullDesc}
+              </p>
+
+              {/* Grid Info Detail */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                <div className="p-4 rounded-2xl bg-background/75 dark:bg-[#325A89]/60 border border-border dark:border-[#9AE2B5]/25">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/55 dark:text-[#9AE2B5] mb-1">
+                    Divisi Pelaksana & Penanggung Jawab
+                  </p>
+                  <p className="text-sm font-bold text-foreground dark:text-white">
+                    {selectedProgram.pic}
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-background/75 dark:bg-[#325A89]/60 border border-border dark:border-[#9AE2B5]/25">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/55 dark:text-[#9AE2B5] mb-1">
+                    Waktu Pelaksanaan
+                  </p>
+                  <p className="text-sm font-bold text-foreground dark:text-white">
+                    {selectedProgram.scheduleLabel}
+                  </p>
+                  {selectedProgram.frequency && (
+                    <p className="text-xs text-foreground/70 dark:text-white/75 mt-1">
+                      Frekuensi: {selectedProgram.frequency}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Tujuan Kegiatan */}
+              {selectedProgram.objectives && (
+                <div className="p-4 rounded-2xl bg-primary/8 dark:bg-[#325A89]/45 border border-primary/20 dark:border-[#9AE2B5]/25 mb-5">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-primary dark:text-[#9AE2B5] mb-1.5">
+                    Tujuan Kegiatan
+                  </p>
+                  <p className="text-sm text-foreground/85 dark:text-white/85 leading-relaxed">
+                    {selectedProgram.objectives}
+                  </p>
+                </div>
+              )}
+
+              {/* Catatan Status */}
+              {selectedProgram.needsVerification &&
+                selectedProgram.status !== "Completed" && (
+                  <div className="flex items-start gap-2.5 text-xs text-foreground/70 dark:text-white/75 bg-background/60 dark:bg-white/5 border border-border dark:border-white/15 rounded-xl p-3.5">
+                    <AlertCircle
+                      size={15}
+                      className="text-primary dark:text-[#9AE2B5] shrink-0 mt-0.5"
+                    />
+                    <span>
+                      Status ini merupakan status awal atau terjadwal dan dapat
+                      diperbarui secara berkala sesuai perkembangan aktual
+                      divisi melalui data timeline.
+                    </span>
+                  </div>
+                )}
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <section className="relative py-16 md:py-24 bg-[hsl(var(--background))] overflow-x-clip transition-colors duration-300">
       {/* Dekorasi IT Minimalis */}
@@ -185,151 +314,146 @@ const TimelineSection = () => {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-6xl">
         {/* === 1. RINGKASAN STATISTIK PROGRAM KERJA (4 MINI CARDS) === */}
-        <ScrollReveal>
-          <div className="mb-10 text-left">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-primary dark:text-[#9AE2B5]">
-                <Cpu size={14} />
-                <span>
-                  MONITORING PROGRES •{" "}
-                  {selectedDivision === "Semua Divisi"
-                    ? "SELURUH DIVISI"
-                    : `DIVISI ${selectedDivision.toUpperCase()}`}
-                </span>
-              </div>
-              <span className="text-xs text-foreground/60 dark:text-white/65">
-                Periode Kepengurusan 2026/2027
+        <div className="mb-10 text-left">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-primary dark:text-[#9AE2B5]">
+              <Cpu size={14} />
+              <span>
+                MONITORING PROGRES •{" "}
+                {selectedDivision === "Semua Divisi"
+                  ? "SELURUH DIVISI"
+                  : `DIVISI ${selectedDivision.toUpperCase()}`}
               </span>
             </div>
+            <span className="text-xs text-foreground/60 dark:text-white/65">
+              Periode Kepengurusan 2026/2027
+            </span>
+          </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              {stats.map((stat) => {
-                const StatIcon = stat.icon;
-                return (
-                  <div
-                    key={stat.label}
-                    className={`rounded-2xl bg-card/85 dark:bg-[#325A89]/55 backdrop-blur-md border ${stat.accent} p-4 sm:p-5 shadow-sm transition-all duration-300`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-foreground/65 dark:text-white/75">
-                        {stat.label}
-                      </span>
-                      <StatIcon size={16} className="shrink-0 opacity-85" />
-                    </div>
-                    <div className="text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-foreground dark:text-white">
-                      {String(stat.value).padStart(2, "0")}
-                    </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {stats.map((stat) => {
+              const StatIcon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className={`rounded-2xl bg-card/90 dark:bg-[#325A89]/60 border ${stat.accent} p-4 sm:p-5 shadow-sm transition-colors duration-300`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-foreground/65 dark:text-white/75">
+                      {stat.label}
+                    </span>
+                    <StatIcon size={16} className="shrink-0 opacity-85" />
                   </div>
+                  <div className="text-2xl sm:text-3xl font-black tabular-nums tracking-tight text-foreground dark:text-white">
+                    {String(stat.value).padStart(2, "0")}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* === 2. NAVIGASI DIVISI & FILTER STATUS === */}
+        <div className="rounded-3xl bg-card/95 dark:bg-[#325A89]/65 border border-border dark:border-[#9AE2B5]/25 p-4 sm:p-6 shadow-md mb-12 text-left">
+          {/* Navigasi Tab Divisi */}
+          <div className="mb-5">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground/65 dark:text-[#9AE2B5] mb-3">
+              <Users size={14} />
+              <span>Pilih Divisi</span>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Navigasi Divisi Program Kerja"
+              className="flex flex-wrap gap-2 sm:gap-2.5"
+            >
+              {divisionTabs.map((tab) => {
+                const isActive = selectedDivision === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSelectedDivision(tab.id)}
+                    className={`min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider border transition-colors duration-200 cursor-pointer touch-manipulation ${
+                      isActive
+                        ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] border-[hsl(var(--primary))] shadow-md"
+                        : "bg-background/70 dark:bg-[#28258E]/55 text-foreground/75 dark:text-white/80 border-border dark:border-[#9AE2B5]/25 hover:border-primary/60 dark:hover:border-[#9AE2B5]/60 hover:text-primary dark:hover:text-[#9AE2B5]"
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-md text-[10px] tabular-nums ${
+                        isActive
+                          ? "bg-black/15 dark:bg-[#28258E]/25"
+                          : "bg-foreground/10 dark:bg-white/10"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
                 );
               })}
             </div>
           </div>
-        </ScrollReveal>
 
-        {/* === 2. NAVIGASI DIVISI & FILTER STATUS === */}
-        <ScrollReveal delay={60}>
-          <div className="rounded-3xl bg-card/80 dark:bg-[#325A89]/50 backdrop-blur-md border border-border dark:border-[#9AE2B5]/25 p-4 sm:p-6 shadow-md mb-12 text-left">
-            {/* Navigasi Tab Divisi */}
-            <div className="mb-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground/65 dark:text-[#9AE2B5] mb-3">
-                <Users size={14} />
-                <span>Pilih Divisi</span>
-              </div>
+          {/* Filter Status */}
+          <div className="pt-4 border-t border-border/70 dark:border-[#9AE2B5]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-foreground/65 dark:text-white/75 mr-1">
+                <Filter size={13} />
+                Status:
+              </span>
 
-              <div
-                role="tablist"
-                aria-label="Navigasi Divisi Program Kerja"
-                className="flex flex-wrap gap-2 sm:gap-2.5"
+              {STATUS_OPTIONS.map((statusOption) => {
+                const isActive = selectedStatus === statusOption;
+                return (
+                  <button
+                    key={statusOption}
+                    type="button"
+                    onClick={() => setSelectedStatus(statusOption)}
+                    className={`min-h-[44px] sm:min-h-[36px] inline-flex items-center px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold border transition-colors duration-200 cursor-pointer touch-manipulation ${
+                      isActive
+                        ? "bg-foreground text-background dark:bg-[#9AE2B5] dark:text-[#28258E] border-transparent shadow-xs"
+                        : "bg-transparent text-foreground/70 dark:text-white/75 border-border dark:border-white/20 hover:border-primary dark:hover:border-[#9AE2B5]"
+                    }`}
+                  >
+                    {statusOption}
+                  </button>
+                );
+              })}
+            </div>
+
+            {(selectedDivision !== "Semua Divisi" ||
+              selectedStatus !== "Semua Status") && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="self-start sm:self-auto min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-primary dark:text-[#9AE2B5] hover:underline cursor-pointer touch-manipulation"
               >
-                {divisionTabs.map((tab) => {
-                  const isActive = selectedDivision === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setSelectedDivision(tab.id)}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider border transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] border-[hsl(var(--primary))] shadow-md -translate-y-0.5"
-                          : "bg-background/70 dark:bg-[#28258E]/55 text-foreground/75 dark:text-white/80 border-border dark:border-[#9AE2B5]/25 hover:border-primary/60 dark:hover:border-[#9AE2B5]/60 hover:text-primary dark:hover:text-[#9AE2B5]"
-                      }`}
-                    >
-                      <span>{tab.label}</span>
-                      <span
-                        className={`px-1.5 py-0.5 rounded-md text-[10px] tabular-nums ${
-                          isActive
-                            ? "bg-black/15 dark:bg-[#28258E]/25"
-                            : "bg-foreground/10 dark:bg-white/10"
-                        }`}
-                      >
-                        {tab.count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Info singkat divisi aktif */}
-            {activeDivisionMeta && (
-              <div className="mb-5 px-4 py-3 rounded-2xl bg-background/60 dark:bg-[#28258E]/55 border border-border/80 dark:border-[#9AE2B5]/20">
-                <p className="text-xs font-black uppercase tracking-wider text-primary dark:text-[#9AE2B5]">
-                  Divisi {activeDivisionMeta.name} —{" "}
-                  {activeDivisionMeta.fullName}
-                </p>
-                <p className="text-xs sm:text-sm text-foreground/75 dark:text-white/80 mt-1">
-                  {activeDivisionMeta.description}
-                </p>
-              </div>
+                <RotateCcw size={13} />
+                Reset Filter
+              </button>
             )}
-
-            {/* Filter Status */}
-            <div className="pt-4 border-t border-border/70 dark:border-[#9AE2B5]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-foreground/65 dark:text-white/75 mr-1">
-                  <Filter size={13} />
-                  Status:
-                </span>
-
-                {STATUS_OPTIONS.map((statusOption) => {
-                  const isActive = selectedStatus === statusOption;
-                  return (
-                    <button
-                      key={statusOption}
-                      type="button"
-                      onClick={() => setSelectedStatus(statusOption)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? "bg-foreground text-background dark:bg-[#9AE2B5] dark:text-[#28258E] border-transparent shadow-xs"
-                          : "bg-transparent text-foreground/70 dark:text-white/75 border-border dark:border-white/20 hover:border-primary dark:hover:border-[#9AE2B5]"
-                      }`}
-                    >
-                      {statusOption}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {(selectedDivision !== "Semua Divisi" ||
-                selectedStatus !== "Semua Status") && (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-bold text-primary dark:text-[#9AE2B5] hover:underline cursor-pointer"
-                >
-                  <RotateCcw size={13} />
-                  Reset Filter
-                </button>
-              )}
-            </div>
           </div>
-        </ScrollReveal>
+
+          {/* Info singkat divisi aktif (diletakkan di bawah kontrol agar posisi tombol filter tidak bergeser saat dipilih) */}
+          {activeDivisionMeta && (
+            <div className="mt-4 px-4 py-3 rounded-2xl bg-background/60 dark:bg-[#28258E]/55 border border-border/80 dark:border-[#9AE2B5]/20">
+              <p className="text-xs font-black uppercase tracking-wider text-primary dark:text-[#9AE2B5]">
+                Divisi {activeDivisionMeta.name} — {activeDivisionMeta.fullName}
+              </p>
+              <p className="text-xs sm:text-sm text-foreground/75 dark:text-white/80 mt-1">
+                {activeDivisionMeta.description}
+              </p>
+            </div>
+          )}
+        </div>
 
         {/* === 3. TIMELINE PROGRAM KERJA === */}
         {groupedTimeline.length === 0 ? (
-          <div className="rounded-3xl bg-card/80 dark:bg-[#325A89]/45 backdrop-blur-md border border-border dark:border-[#9AE2B5]/25 p-10 text-center">
+          <div className="rounded-3xl bg-card/90 dark:bg-[#325A89]/55 border border-border dark:border-[#9AE2B5]/25 p-10 text-center">
             <p className="text-lg font-bold text-foreground dark:text-white mb-2">
               Tidak ada program kerja untuk kombinasi filter ini
             </p>
@@ -340,7 +464,7 @@ const TimelineSection = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer touch-manipulation"
             >
               <RotateCcw size={15} />
               Tampilkan Semua Program
@@ -349,256 +473,139 @@ const TimelineSection = () => {
         ) : (
           <div className="space-y-12 text-left">
             {groupedTimeline.map((group) => (
-              <ScrollReveal key={group.id}>
-                <div className="relative pl-6 sm:pl-10 border-l-2 border-border dark:border-[#9AE2B5]/30">
-                  {/* Node penanda periode pada garis timeline */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-primary dark:bg-[#9AE2B5] ring-4 ring-background dark:ring-[#28258E] shadow-sm"
-                  />
+              <div
+                key={group.id}
+                className="relative pl-6 sm:pl-10 border-l-2 border-border dark:border-[#9AE2B5]/30"
+              >
+                {/* Node penanda periode pada garis timeline */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-primary dark:bg-[#9AE2B5] ring-4 ring-background dark:ring-[#28258E] shadow-sm"
+                />
 
-                  {/* Header Periode */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground dark:text-white">
-                          {group.label}
-                        </h2>
-                        <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-primary/12 text-primary border border-primary/25 dark:bg-[#9AE2B5]/15 dark:text-[#9AE2B5] dark:border-[#9AE2B5]/35">
-                          {group.category}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-foreground/65 dark:text-white/70 mt-1">
-                        {group.subtitle}
-                      </p>
+                {/* Header Periode */}
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground dark:text-white">
+                        {group.label}
+                      </h2>
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest bg-primary/12 text-primary border border-primary/25 dark:bg-[#9AE2B5]/15 dark:text-[#9AE2B5] dark:border-[#9AE2B5]/35">
+                        {group.category}
+                      </span>
                     </div>
-
-                    <span className="font-mono text-xs font-bold text-foreground/60 dark:text-white/70">
-                      {group.items.length} Program
-                    </span>
+                    <p className="text-xs sm:text-sm text-foreground/65 dark:text-white/70 mt-1">
+                      {group.subtitle}
+                    </p>
                   </div>
 
-                  {/* Grid Card Program Kerja */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-                    {group.items.map((program) => {
-                      const statusCfg =
-                        STATUS_CONFIG[program.status] ||
-                        STATUS_CONFIG["Not Started"];
-                      const StatusIcon = statusCfg.icon;
-                      const divBadge =
-                        DIVISION_COLORS[program.division] ||
-                        DIVISION_COLORS.PSDM;
-
-                      return (
-                        <article
-                          key={program.id}
-                          className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-card/90 dark:bg-[#325A89]/55 backdrop-blur-md border border-border dark:border-[#9AE2B5]/25 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-primary/45 dark:hover:border-[#9AE2B5]/60 transition-all duration-300"
-                        >
-                          <div>
-                            {/* Baris atas: Divisi & Status Badge */}
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                              <span
-                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${divBadge}`}
-                              >
-                                <Building2 size={12} />
-                                Divisi {program.division}
-                              </span>
-
-                              <span
-                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border ${statusCfg.badgeClass}`}
-                              >
-                                <span
-                                  className={`w-1.5 h-1.5 rounded-full ${statusCfg.dotClass}`}
-                                />
-                                <StatusIcon size={12} />
-                                {statusCfg.label}
-                              </span>
-                            </div>
-
-                            {/* Judul Program */}
-                            <h3 className="text-lg sm:text-xl font-bold text-foreground dark:text-white leading-snug mb-2 group-hover:text-primary dark:group-hover:text-[#9AE2B5] transition-colors">
-                              {program.title}
-                            </h3>
-
-                            {/* Deskripsi Singkat */}
-                            <p className="text-xs sm:text-sm text-foreground/70 dark:text-white/75 leading-relaxed line-clamp-2 mb-4">
-                              {program.shortDesc}
-                            </p>
-                          </div>
-
-                          {/* Metadata Jadwal, Frekuensi & Tombol Detail */}
-                          <div className="pt-4 border-t border-border/70 dark:border-[#9AE2B5]/20 space-y-3">
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-foreground/80 dark:text-white/85">
-                              <span className="inline-flex items-center gap-1.5 font-medium">
-                                <Calendar
-                                  size={14}
-                                  className="text-primary dark:text-[#9AE2B5] shrink-0"
-                                />
-                                <span>{program.scheduleLabel}</span>
-                              </span>
-
-                              {program.frequency && (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-background/80 dark:bg-[#28258E]/65 border border-border dark:border-[#9AE2B5]/25 text-[11px] font-semibold">
-                                  <Repeat
-                                    size={12}
-                                    className="text-primary dark:text-[#9AE2B5]"
-                                  />
-                                  {program.frequency}
-                                </span>
-                              )}
-                            </div>
-
-                            <div className="flex items-center justify-between gap-3">
-                              {program.needsVerification &&
-                              program.status !== "Completed" ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-foreground/55 dark:text-white/60">
-                                  <AlertCircle size={12} />
-                                  Status perlu verifikasi progres
-                                </span>
-                              ) : (
-                                <span />
-                              )}
-
-                              <button
-                                type="button"
-                                onClick={() => setSelectedProgram(program)}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary/12 text-primary dark:bg-[#9AE2B5]/18 dark:text-[#9AE2B5] hover:bg-primary hover:text-primary-foreground dark:hover:bg-[#9AE2B5] dark:hover:text-[#28258E] text-xs font-bold transition-all duration-200 cursor-pointer shrink-0"
-                              >
-                                <span>Lihat Detail</span>
-                                <ArrowUpRight size={14} />
-                              </button>
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
+                  <span className="font-mono text-xs font-bold text-foreground/60 dark:text-white/70">
+                    {group.items.length} Program
+                  </span>
                 </div>
-              </ScrollReveal>
+
+                {/* Grid Card Program Kerja */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                  {group.items.map((program) => {
+                    const statusCfg =
+                      STATUS_CONFIG[program.status] ||
+                      STATUS_CONFIG["Not Started"];
+                    const StatusIcon = statusCfg.icon;
+                    const divBadge =
+                      DIVISION_COLORS[program.division] ||
+                      DIVISION_COLORS.PSDM;
+
+                    return (
+                      <article
+                        key={program.id}
+                        className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl bg-card/95 dark:bg-[#325A89]/65 border border-border dark:border-[#9AE2B5]/25 p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-primary/45 dark:hover:border-[#9AE2B5]/60 transition-[border-color,box-shadow] duration-300"
+                      >
+                        <div>
+                          {/* Baris atas: Divisi & Status Badge */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${divBadge}`}
+                            >
+                              <Building2 size={12} />
+                              Divisi {program.division}
+                            </span>
+
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border ${statusCfg.badgeClass}`}
+                            >
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full ${statusCfg.dotClass}`}
+                              />
+                              <StatusIcon size={12} />
+                              {statusCfg.label}
+                            </span>
+                          </div>
+
+                          {/* Judul Program */}
+                          <h3 className="text-lg sm:text-xl font-bold text-foreground dark:text-white leading-snug mb-2 group-hover:text-primary dark:group-hover:text-[#9AE2B5] transition-colors">
+                            {program.title}
+                          </h3>
+
+                          {/* Deskripsi Singkat */}
+                          <p className="text-xs sm:text-sm text-foreground/70 dark:text-white/75 leading-relaxed line-clamp-2 mb-4">
+                            {program.shortDesc}
+                          </p>
+                        </div>
+
+                        {/* Metadata Jadwal, Frekuensi & Tombol Detail */}
+                        <div className="pt-4 border-t border-border/70 dark:border-[#9AE2B5]/20 space-y-3">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-foreground/80 dark:text-white/85">
+                            <span className="inline-flex items-center gap-1.5 font-medium">
+                              <Calendar
+                                size={14}
+                                className="text-primary dark:text-[#9AE2B5] shrink-0"
+                              />
+                              <span>{program.scheduleLabel}</span>
+                            </span>
+
+                            {program.frequency && (
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-background/80 dark:bg-[#28258E]/65 border border-border dark:border-[#9AE2B5]/25 text-[11px] font-semibold">
+                                <Repeat
+                                  size={12}
+                                  className="text-primary dark:text-[#9AE2B5]"
+                                />
+                                {program.frequency}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center justify-between gap-3">
+                            {program.needsVerification &&
+                            program.status !== "Completed" ? (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-foreground/55 dark:text-white/60">
+                                <AlertCircle size={12} />
+                                Status perlu verifikasi progres
+                              </span>
+                            ) : (
+                              <span />
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProgram(program)}
+                              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary/12 text-primary dark:bg-[#9AE2B5]/18 dark:text-[#9AE2B5] hover:bg-primary hover:text-primary-foreground dark:hover:bg-[#9AE2B5] dark:hover:text-[#28258E] text-xs font-bold transition-colors duration-200 cursor-pointer shrink-0 touch-manipulation"
+                            >
+                              <span>Lihat Detail</span>
+                              <ArrowUpRight size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
             ))}
           </div>
         )}
       </div>
 
-      {/* === MODAL DETAIL PROGRAM KERJA === */}
-      {selectedProgram && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="timeline-detail-title"
-          onClick={() => setSelectedProgram(null)}
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-card dark:bg-[#28258E] border border-border dark:border-[#9AE2B5]/40 shadow-2xl p-6 sm:p-8 text-left"
-          >
-            {/* Header Modal */}
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
-                    DIVISION_COLORS[selectedProgram.division] ||
-                    DIVISION_COLORS.PSDM
-                  }`}
-                >
-                  <Building2 size={13} />
-                  Divisi {selectedProgram.division}
-                </span>
-
-                {(() => {
-                  const cfg =
-                    STATUS_CONFIG[selectedProgram.status] ||
-                    STATUS_CONFIG["Not Started"];
-                  const Icon = cfg.icon;
-                  return (
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${cfg.badgeClass}`}
-                    >
-                      <Icon size={13} />
-                      {cfg.label}
-                    </span>
-                  );
-                })()}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedProgram(null)}
-                aria-label="Tutup detail program kerja"
-                className="w-9 h-9 rounded-full border border-border dark:border-[#9AE2B5]/35 flex items-center justify-center text-foreground dark:text-white hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer shrink-0"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <h3
-              id="timeline-detail-title"
-              className="text-2xl sm:text-3xl font-black text-foreground dark:text-white leading-tight mb-4"
-            >
-              {selectedProgram.title}
-            </h3>
-
-            <p className="text-sm sm:text-base text-foreground/80 dark:text-white/85 leading-relaxed mb-6">
-              {selectedProgram.fullDesc}
-            </p>
-
-            {/* Grid Info Detail */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-              <div className="p-4 rounded-2xl bg-background/75 dark:bg-[#325A89]/60 border border-border dark:border-[#9AE2B5]/25">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/55 dark:text-[#9AE2B5] mb-1">
-                  Divisi Pelaksana & Penanggung Jawab
-                </p>
-                <p className="text-sm font-bold text-foreground dark:text-white">
-                  {selectedProgram.pic}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-background/75 dark:bg-[#325A89]/60 border border-border dark:border-[#9AE2B5]/25">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-foreground/55 dark:text-[#9AE2B5] mb-1">
-                  Waktu Pelaksanaan
-                </p>
-                <p className="text-sm font-bold text-foreground dark:text-white">
-                  {selectedProgram.scheduleLabel}
-                </p>
-                {selectedProgram.frequency && (
-                  <p className="text-xs text-foreground/70 dark:text-white/75 mt-1">
-                    Frekuensi: {selectedProgram.frequency}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Tujuan Kegiatan */}
-            {selectedProgram.objectives && (
-              <div className="p-4 rounded-2xl bg-primary/8 dark:bg-[#325A89]/45 border border-primary/20 dark:border-[#9AE2B5]/25 mb-5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-primary dark:text-[#9AE2B5] mb-1.5">
-                  Tujuan Kegiatan
-                </p>
-                <p className="text-sm text-foreground/85 dark:text-white/85 leading-relaxed">
-                  {selectedProgram.objectives}
-                </p>
-              </div>
-            )}
-
-            {/* Catatan Status */}
-            {selectedProgram.needsVerification &&
-              selectedProgram.status !== "Completed" && (
-                <div className="flex items-start gap-2.5 text-xs text-foreground/70 dark:text-white/75 bg-background/60 dark:bg-white/5 border border-border dark:border-white/15 rounded-xl p-3.5">
-                  <AlertCircle
-                    size={15}
-                    className="text-primary dark:text-[#9AE2B5] shrink-0 mt-0.5"
-                  />
-                  <span>
-                    Status ini merupakan status awal atau terjadwal dan dapat
-                    diperbarui secara berkala sesuai perkembangan aktual
-                    divisi melalui data timeline.
-                  </span>
-                </div>
-              )}
-          </div>
-        </div>
-      )}
+      {detailModal}
     </section>
   );
 };
